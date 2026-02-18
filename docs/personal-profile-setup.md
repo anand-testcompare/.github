@@ -1,28 +1,38 @@
 # Personal Profile Setup
 
-For personal accounts, GitHub profile content is driven by a repository named exactly:
+For this account, GitHub is currently rendering profile content from:
 
-- `<username>/<username>`
-
-For this account:
-
-- `anand-testcompare/anand-testcompare`
+- `anand-testcompare/.github/profile/README.md`
 
 ## Steps
 
-1. Keep `anand-testcompare/.github` for default templates and shared docs.
-2. Keep profile content in `anand-testcompare/anand-testcompare/README.md`.
-3. If you want grouped repository sections, generate that README from live repo metadata.
+1. Keep `anand-testcompare/.github` for templates/shared docs and profile content.
+2. Keep profile content in `profile/README.md` in this repo.
+3. Generate grouped repo sections from live metadata when repos change.
 
-## Generate Grouped Profile README
+## Generate Grouped Profile README (Public Only)
 
 From this `.github` repo:
 
 ```bash
 python3 scripts/generate_profile_readme.py \
   --owner anand-testcompare \
-  --output ../anand-testcompare/README.md \
+  --output profile/README.md
+```
+
+## Optional (Include Private Repo Names)
+
+```bash
+python3 scripts/generate_profile_readme.py \
+  --owner anand-testcompare \
+  --output profile/README.md \
   --include-private
+```
+
+## Verify Source
+
+```bash
+curl -L -s https://github.com/anand-testcompare | rg "profile/README"
 ```
 
 ## Important

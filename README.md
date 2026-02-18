@@ -12,8 +12,12 @@ Default community health files and templates for repositories under `anand-testc
 
 ## Personal Profile Note
 
-For personal GitHub accounts, your profile page is driven by a repository named exactly:
+For this account, your profile page is currently rendering from:
 
-- `anand-testcompare/anand-testcompare`
+- `anand-testcompare/.github/profile/README.md`
 
-The file `profile/README.md` in this repo is not the source for the personal profile page.
+Regenerate that file from live metadata with:
+
+```bash
+python3 scripts/generate_profile_readme.py --owner anand-testcompare --output profile/README.md
+```
