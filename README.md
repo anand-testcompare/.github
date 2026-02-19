@@ -16,8 +16,14 @@ For this account, your profile page is currently rendering from:
 
 - `anand-testcompare/.github/profile/README.md`
 
-Regenerate that file from live metadata with:
+Regenerate that file from live metadata with topic-based sections (including selected public repos from `OpenOntologyProject` and `silkietools` by default):
 
 ```bash
 python3 scripts/generate_profile_readme.py --owner anand-testcompare --output profile/README.md
 ```
+
+Useful flags:
+
+- `--include-private` to include private repos from the primary owner.
+- `--extra-owner <org>` (repeatable) to override/add external orgs.
+- `--max-extra-per-owner <n>` to control how many external repos are selected per org.
